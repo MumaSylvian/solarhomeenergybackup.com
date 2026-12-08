@@ -1,7 +1,6 @@
 import { TrustPage } from '@/components/trust-page';
 import { addressLines, business } from '@/lib/business';
 import { pageMetadata } from '@/lib/seo';
-import Image from 'next/image';
 
 export const metadata = pageMetadata({
   title: 'Payment & Billing Policy',
@@ -104,17 +103,6 @@ export default function PaymentOptionsPage() {
           ],
         },
       ]}
-    >
-      <div className="payment-badges" aria-label="Verified payment and business badges">
-        <div className="payment-badge">
-          <Image src="/bbb-accredited-business.png" alt="BBB Accredited Business" width={120} height={120} />
-          <span>BBB Accredited Business</span>
-        </div>
-        <div className="payment-badge">
-          <Image src="/apple-pay.png" alt="Apple Pay accepted at checkout" width={160} height={80} />
-          <span>Apple Pay accepted at checkout</span>
-        </div>
-      </div>
-    </TrustPage>
+    />
   );
 }

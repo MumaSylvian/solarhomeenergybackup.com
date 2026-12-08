@@ -27,6 +27,14 @@ export function SiteFooter() {
     ))}
     <div><h3>Help</h3><a href="/support">Customer support</a><a href="/system-finder">System Finder</a><a href="/blog">Backup power guides</a><a href="/shipping-delivery">Shipping & delivery</a><a href="/returns">Returns & refunds</a><a href="/warranty">Warranty</a><a href="/compliance">Compatibility documents</a><a href="/payment-options">Payment & billing</a><a href="/invoice">Request an invoice</a></div>
     <div><h3>Company</h3><a href="/about">About us</a><a href="/privacy">Privacy</a><a href="/terms">Terms & conditions</a><a href="/cookies">Cookies & tracking</a></div>
+    <div className="footer-trust" aria-label="Verified business and payment badges">
+      <h3>Shop with confidence</h3>
+      <div className="footer-trust-badges">
+        <Image src="/bbb-accredited-business.png" alt="BBB Accredited Business" width={96} height={96} />
+        <Image src="/apple-pay.png" alt="Apple Pay accepted at checkout" width={120} height={60} />
+      </div>
+      <small>BBB accreditation and Apple Pay checkout are available for eligible transactions.</small>
+    </div>
     <small>© 2026 {business.legalName}, trading as {business.tradingName}. Delivery charges and taxes are disclosed before payment.</small>
   </footer>;
 }
