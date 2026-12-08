@@ -179,6 +179,16 @@ export default function InvoicePage() {
           <button className="button dark" type="submit">
             Request invoice on WhatsApp
           </button>
+          <a
+            className="button secondary invoice-email-option"
+            href="mailto:info@solarhomenergybackup.com?subject=Invoice%20request%20-%20SolarHome%20Energy%20Backup"
+          >
+            Request invoice by email
+          </a>
+          <p className="form-help">
+            Prefer email? Send your invoice request to{' '}
+            <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>.
+          </p>
           {message && (
             <p className="notice" style={{ marginTop: 18 }} key={message}>
               {message}
@@ -244,6 +254,9 @@ export default function InvoicePage() {
               {WHATSAPP_PHONE_DISPLAY}
             </a>
           </div>
+          <p className="invoice-email-note">
+            Email invoice support: <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>
+          </p>
         </aside>
       </div>
     </main>

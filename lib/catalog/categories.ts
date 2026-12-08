@@ -134,7 +134,7 @@ const categoryData = [
     group: 'Home appliances',
     metaTitle: 'Refrigerators',
     metaDescription:
-      'French-door, side-by-side, top- and bottom-freezer, and compact refrigerators from leading brands, with flat $45 US delivery.',
+      'French-door, side-by-side, top- and bottom-freezer, and compact refrigerators from leading brands, with free delivery to supported markets.',
     eyebrow: 'Refrigerators',
     title: 'Refrigerators for every kitchen.',
     copy: 'French-door, side-by-side, top- and bottom-freezer, and compact refrigerators from recognized brands.',
@@ -150,7 +150,7 @@ const categoryData = [
     slug: 'freezers',
     group: 'Home appliances',
     metaTitle: 'Chest & Upright Freezers',
-    metaDescription: 'Chest, upright, and portable freezers for dependable cold storage, with flat $45 US delivery.',
+    metaDescription: 'Chest, upright, and portable freezers for dependable cold storage, with free delivery to supported markets.',
     eyebrow: 'Freezers',
     title: 'Cold storage you can count on.',
     copy: 'Chest, upright, and portable freezers for garages, kitchens, and backup food storage.',
@@ -167,7 +167,7 @@ const categoryData = [
     group: 'Home appliances',
     metaTitle: 'Dishwashers',
     metaDescription:
-      'Built-in, panel-ready, portable, and compact dishwashers from leading brands, with flat $45 US delivery.',
+      'Built-in, panel-ready, portable, and compact dishwashers from leading brands, with free delivery to supported markets.',
     eyebrow: 'Dishwashers',
     title: 'Dishwashers for everyday kitchens.',
     copy: 'Built-in, panel-ready, portable, and compact dishwashers, compared by noise level and features.',
@@ -184,7 +184,7 @@ const categoryData = [
     group: 'Home appliances',
     metaTitle: 'Washers & Dryers',
     metaDescription:
-      'Top-load and front-load washers, electric and gas dryers, and laundry centers, with flat $45 US delivery.',
+      'Top-load and front-load washers, electric and gas dryers, and laundry centers, with free delivery to supported markets.',
     eyebrow: 'Washers & dryers',
     title: 'Laundry equipment for every home.',
     copy: 'Top-load and front-load washers, dryers, stacked laundry centers, and commercial units.',

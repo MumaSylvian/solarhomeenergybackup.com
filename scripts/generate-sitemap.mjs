@@ -8,7 +8,7 @@ import fs from 'node:fs';
  * Both are written to dist/client for deployment and to public/ so the repo
  * copy stays current.
  */
-const siteUrl = 'https://www.solarhomenergybackup.com';
+const siteUrl = 'https://solarhomenergybackup.com';
 const dist = new URL('../dist/client/', import.meta.url);
 // Category pages (keep in step with lib/catalog/categories.ts).
 const categories = [
@@ -80,7 +80,7 @@ const link = (path, fallbackTitle) => {
 };
 const llms = `# SolarHome Energy Backup
 
-> Online store for solar panels, home batteries, portable power stations, whole-home backup systems, EV chargers, and home appliances (refrigerators, freezers, dishwashers, washers and dryers), with ${productPaths.length.toLocaleString('en-US')} product pages and planning guides for home outages. Orders are reviewed before payment; support is by WhatsApp, Monday to Saturday, 9 AM to 5 PM Central. Orders ship from Baton Rouge, Louisiana, with flat $45 delivery in the United States.
+> Online store for solar panels, home batteries, portable power stations, whole-home backup systems, EV chargers, and home appliances (refrigerators, freezers, dishwashers, washers and dryers), with ${productPaths.length.toLocaleString('en-US')} product pages and planning guides for home outages. Orders are reviewed before payment; support is by WhatsApp and email, Monday to Saturday, 9 AM to 5 PM Central. Orders ship from Baton Rouge, Louisiana, with free delivery to supported markets.
 
 ## Guides
 

@@ -1,6 +1,7 @@
 import { TrustPage } from '@/components/trust-page';
 import { addressLines, business } from '@/lib/business';
 import { pageMetadata } from '@/lib/seo';
+import Image from 'next/image';
 
 export const metadata = pageMetadata({
   title: 'Payment & Billing Policy',
@@ -64,8 +65,8 @@ export default function PaymentOptionsPage() {
         {
           title: '8. Delivery fees',
           body: [
-            'Delivery within the United States is a flat $45 per order.',
-            "International delivery fees are calculated based on the customer's destination and disclosed before payment is completed.",
+            'Delivery to the United States, United Kingdom, Canada, Australia, and France is free.',
+            'Applicable customs duties, import taxes, brokerage charges, and other government or carrier charges are separate and are disclosed where required before payment is completed.',
           ],
         },
         {
@@ -103,6 +104,17 @@ export default function PaymentOptionsPage() {
           ],
         },
       ]}
-    />
+    >
+      <div className="payment-badges" aria-label="Verified payment and business badges">
+        <div className="payment-badge">
+          <Image src="/bbb-accredited-business.png" alt="BBB Accredited Business" width={120} height={120} />
+          <span>BBB Accredited Business</span>
+        </div>
+        <div className="payment-badge">
+          <Image src="/apple-pay.png" alt="Apple Pay accepted at checkout" width={160} height={80} />
+          <span>Apple Pay accepted at checkout</span>
+        </div>
+      </div>
+    </TrustPage>
   );
 }

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { brand, number } = resolved;
   return pageMetadata({
     title: `${brand.name} Products – Page ${number}`,
-    description: `${brand.name} products, page ${number} of ${brandPageCount(brand.name)}. Ships from Baton Rouge, LA with flat $45 US delivery.`,
+    description: `${brand.name} products, page ${number} of ${brandPageCount(brand.name)}. Ships from Baton Rouge, LA with free delivery to supported markets.`,
     path: brandPageHref(brand, number),
   });
 }

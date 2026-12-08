@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const categories = brand.categories.map((category) => category.label.toLowerCase()).slice(0, 4).join(', ');
   return pageMetadata({
     title: `${brand.name} Products`,
-    description: `Shop ${brand.count} ${brand.name} products: ${categories}. Ships from Baton Rouge, LA with flat $45 US delivery.`,
+    description: `Shop ${brand.count} ${brand.name} products: ${categories}. Ships from Baton Rouge, LA with free delivery to supported markets.`,
     path: `/brands/${brand.slug}`,
   });
 }
