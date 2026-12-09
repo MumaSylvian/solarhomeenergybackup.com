@@ -24,7 +24,20 @@ export function overviewFor(product: OverviewInput) {
   // State only listing facts. Describing the item by category ("this battery…")
   // would turn category mistakes in the imported data into false claims.
   const maker = product.brand ? ` by ${product.brand}` : '';
-  const sentences = [`${product.name}${maker}, listed in our ${product.category} category.`];
+  const categoryPhrase: Record<CatalogProduct['category'], string> = {
+    'Portable power': 'portable power station shopping',
+    Batteries: 'home battery backup planning',
+    'Whole-home backup': 'whole-home backup planning',
+    'Solar panels': 'solar panel shopping',
+    'Home integration': 'backup power integration',
+    'EV chargers': 'EV charger shopping',
+    Accessories: 'backup power accessories',
+    Dishwashers: 'dishwasher shopping',
+    Freezers: 'freezer shopping',
+    Refrigerators: 'refrigerator shopping',
+    'Washers & Dryers': 'washer and dryer shopping',
+  };
+  const sentences = [`${product.name}${maker}, listed in our ${product.category} category for ${categoryPhrase[product.category]}.`];
 
   const ratings = [
     product.continuousOutputWatts ? `${watts(product.continuousOutputWatts)} rated output` : null,

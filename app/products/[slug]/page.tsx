@@ -14,6 +14,25 @@ import { brandHrefFor } from '@/lib/catalog/brands';
 
 const siteUrl = 'https://www.solarhomenergybackup.com';
 
+const seoTitle = (name: string) => (name.length <= 60 ? name : `${name.slice(0, 57).replace(/\s+\S*$/, '')}…`);
+
+const seoKeywordsFor = (product: CatalogProduct) => {
+  const categoryKeywords: Record<CatalogProduct['category'], string[]> = {
+    'Portable power': ['portable power station', 'backup power'],
+    Batteries: ['home battery backup', 'battery storage'],
+    'Whole-home backup': ['whole-home backup', 'home backup power'],
+    'Solar panels': ['solar panels', 'solar power system'],
+    'Home integration': ['backup power integration', 'transfer switch'],
+    'EV chargers': ['EV charger', 'home EV charging'],
+    Accessories: ['backup power accessories'],
+    Dishwashers: ['dishwasher'],
+    Freezers: ['freezer'],
+    Refrigerators: ['refrigerator'],
+    'Washers & Dryers': ['washer dryer'],
+  };
+  return [...new Set([product.name, product.brand, ...categoryKeywords[product.category]])].filter(Boolean).join(', ');
+};
+
 type Params = { params: Promise<{ slug: string }> };
 
 /** Supplier records stay on the server; the page only needs the product. */
@@ -90,17 +109,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const image = product.galleryImageUrls?.[0];
   const metadataImage = image?.startsWith('/') ? image : undefined;
   return {
-    title: product.name,
+    title: seoTitle(product.name),
     description,
+    keywords: seoKeywordsFor(product),
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: 'website',
       url: `${siteUrl}/products/${product.slug}`,
-      title: product.name,
+      title: seoTitle(product.name),
       description,
       images: metadataImage ? [{ url: metadataImage, alt: product.name }] : undefined,
     },
-    twitter: { card: 'summary_large_image', title: product.name, description },
+    twitter: { card: 'summary_large_image', title: seoTitle(product.name), description },
   };
 }
 
