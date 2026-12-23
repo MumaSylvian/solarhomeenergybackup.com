@@ -33,6 +33,11 @@ const seoKeywordsFor = (product: CatalogProduct) => {
   return [...new Set([product.name, product.brand, ...categoryKeywords[product.category]])].filter(Boolean).join(', ');
 };
 
+// One imported listing used a generic phrase as its SKU. Keep the catalog data
+// intact for shoppers, but expose a stable unique identifier to product schema.
+const schemaSkuFor = (product: CatalogProduct) =>
+  product.id === 'catalog-527' ? product.id : product.sku || product.model || product.id;
+
 type Params = { params: Promise<{ slug: string }> };
 
 /** Supplier records stay on the server; the page only needs the product. */
@@ -153,7 +158,7 @@ export default async function ProductPage({ params }: Params) {
       image: product.galleryImageUrls?.length
         ? product.galleryImageUrls.map((image) => new URL(image, siteUrl).href)
         : undefined,
-      sku: product.sku || product.model || undefined,
+      sku: schemaSkuFor(product),
       mpn: product.model || undefined,
       category: product.category,
       brand: product.brand
