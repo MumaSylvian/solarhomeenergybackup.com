@@ -1,12 +1,12 @@
 # Sitemap validation report
 
-Validated October 2, 2026 for `https://www.solarhomeenergybackup.com/`.
+Validated October 2, 2026 for `https://www.solarhomenergybackup.com/`.
 
 ## Result
 
 The production sitemap is ready to submit in Google Search Console:
 
-- Sitemap URL: `https://www.solarhomeenergybackup.com/sitemap.xml`
+- Sitemap URL: `https://www.solarhomenergybackup.com/sitemap.xml`
 - HTTP response: 200
 - URLs: 2,108 total, including **1,983 product URLs** and 125 category, brand, guide, and policy URLs
 - Duplicate URLs: 0
@@ -23,7 +23,7 @@ Product URLs that initially timed out under a high-concurrency HEAD check return
 
 ## Search Console submission
 
-1. Open the verified `www.solarhomeenergybackup.com` property in Google Search Console.
+1. Open the verified `www.solarhomenergybackup.com` property in Google Search Console.
 2. Select **Sitemaps**.
 3. Enter `sitemap.xml` (or the full URL above).
 4. Select **Submit**.

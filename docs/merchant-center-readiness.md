@@ -77,7 +77,7 @@ the required return elements. Sampled images: 25/25 return 200 to Googlebot-Imag
 
 **Domain fix (owner, in Hostinger DNS):** change the `@` A record from `2.57.91.91` (parking) to Vercel
 (`216.198.79.1`, or the value Vercel shows), then add `solarhomeenergybackup.com` to the Vercel project with a
-redirect to `www.solarhomeenergybackup.com`. Claim the `www` domain in Merchant Center.
+redirect to `www.solarhomenergybackup.com`. Claim the `www` domain in Merchant Center.
 
 ---
 
