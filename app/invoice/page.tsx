@@ -90,8 +90,36 @@ export default function InvoicePage() {
     ]
       .filter(Boolean)
       .join('\n');
-    setMessage('Opening WhatsApp with your invoice request…');
-    window.location.assign(whatsappUrl(details));
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setMessage('Email checkout is temporarily unavailable. Please use WhatsApp or email support below.');
+      return;
+    }
+    setMessage('Sending your invoice request…');
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Invoice request from ${request.data.firstName} ${request.data.lastName}`,
+          from_name: 'SolarHome Energy Backup invoice checkout',
+          email: request.data.email,
+          replyto: request.data.email,
+          message: details,
+        }),
+      });
+      const result = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'The invoice request could not be sent.');
+      }
+      setMessage('Your invoice request was sent. Our team will reply with availability, delivery, and payment instructions.');
+    } catch {
+      setMessage('We could not send the email request right now. Please use WhatsApp or email support below.');
+    }
   }
 
   const items = Object.values(cart);
@@ -188,17 +216,22 @@ export default function InvoicePage() {
             </label>
           </div>
           <button className="button dark" type="submit">
-            Request invoice on WhatsApp
+            Send invoice request by email
           </button>
           <a
             className="button secondary invoice-email-option"
-            href="mailto:info@solarhomenergybackup.com?subject=Invoice%20request%20-%20SolarHome%20Energy%20Backup"
+            href={whatsappUrl(
+              'Hello SolarHome Energy Backup, I need help with an invoice request.',
+            )}
+            target="_blank"
+            rel="noreferrer"
           >
-            Request invoice by email
+            Request invoice help on WhatsApp
           </a>
           <p className="form-help">
-            Prefer email? Send your invoice request to{' '}
+            Invoice requests are sent to{' '}
             <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>.
+            Prefer a chat? Use WhatsApp above.
           </p>
           {message && (
             <p className="notice" style={{ marginTop: 18 }} key={message}>
