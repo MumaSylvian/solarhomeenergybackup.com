@@ -1,7 +1,7 @@
 'use client';
 /* oxlint-disable react-compiler -- cart data is intentionally hydrated from browser-only storage. */
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore, type MouseEvent } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { invoiceRequestSchema } from '@/lib/validations';
 import { cartSnapshot, subscribeToCart, type StoredCart } from '@/lib/cart';
@@ -22,12 +22,7 @@ export default function InvoicePage() {
   // Live cart, kept in step with other open tabs; empty until read in the browser.
   const cart = useSyncExternalStore(subscribeToCart, cartSnapshot, () => emptyCart);
 
-  async function submit(event: {
-    preventDefault: () => void;
-    currentTarget: HTMLFormElement;
-  }) {
-    event.preventDefault();
-    const form = event.currentTarget;
+  function invoiceDetailsFor(form: HTMLFormElement) {
     const raw = Object.fromEntries(new FormData(form));
     const request = invoiceRequestSchema.safeParse({
       firstName: raw.firstName,
@@ -44,16 +39,10 @@ export default function InvoicePage() {
       notes: raw.notes,
       paymentMethod: raw.paymentMethod,
     });
-    if (!request.success) {
-      setMessage(
-        'Please complete the required fields, including your state, with a valid email and phone number.',
-      );
-      return;
-    }
+    if (!request.success) return null;
     const cartItems = Object.values(cart);
     const subtotal = cartItems.reduce(
-      (total, { product, quantity }) =>
-        total + (product.retailPrice ?? 0) * quantity,
+      (total, { product, quantity }) => total + (product.retailPrice ?? 0) * quantity,
       0,
     );
     const items = cartItems.map(
@@ -70,15 +59,11 @@ export default function InvoicePage() {
       `Preferred payment method: ${request.data.paymentMethod}`,
       `Billing address: ${request.data.address}, ${request.data.city}, ${request.data.state} ${request.data.postalCode}`,
       request.data.taxId ? `Tax/VAT number: ${request.data.taxId}` : '',
-      request.data.purchaseOrder
-        ? `PO number: ${request.data.purchaseOrder}`
-        : '',
+      request.data.purchaseOrder ? `PO number: ${request.data.purchaseOrder}` : '',
       request.data.notes ? `Notes: ${request.data.notes}` : '',
       '',
       'Requested items:',
-      ...(items.length
-        ? items
-        : ['• I will confirm the selected products with the support team.']),
+      ...(items.length ? items : ['• I will confirm the selected products with the support team.']),
       ...(items.length
         ? [
             '',
@@ -87,9 +72,24 @@ export default function InvoicePage() {
             `Total before tax: ${formatPrice(subtotal + deliveryFeeFor(cartItems.length, market.country))}`,
           ]
         : []),
-    ]
-      .filter(Boolean)
-      .join('\n');
+    ].filter(Boolean).join('\n');
+    return { request, details };
+  }
+
+  async function submit(event: {
+    preventDefault: () => void;
+    currentTarget: HTMLFormElement;
+  }) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const invoice = invoiceDetailsFor(form);
+    if (!invoice) {
+      setMessage(
+        'Please complete the required fields, including your state, with a valid email and phone number.',
+      );
+      return;
+    }
+    const { request, details } = invoice;
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       setMessage('Email checkout is temporarily unavailable. Please use WhatsApp or email support below.');
@@ -120,6 +120,19 @@ export default function InvoicePage() {
     } catch {
       setMessage('We could not send the email request right now. Please use WhatsApp or email support below.');
     }
+  }
+
+  function sendInvoiceThroughWhatsApp(event: MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    const form = event.currentTarget.form;
+    if (!form) return;
+    const invoice = invoiceDetailsFor(form);
+    if (!invoice) {
+      setMessage('Please complete the required fields, including your state, with a valid email and phone number.');
+      return;
+    }
+    setMessage('Opening WhatsApp with your invoice request…');
+    window.location.assign(whatsappUrl(invoice.details));
   }
 
   const items = Object.values(cart);
@@ -218,16 +231,13 @@ export default function InvoicePage() {
           <button className="button dark" type="submit">
             Send invoice request by email
           </button>
-          <a
+          <button
             className="button secondary invoice-email-option"
-            href={whatsappUrl(
-              'Hello SolarHome Energy Backup, I need help with an invoice request.',
-            )}
-            target="_blank"
-            rel="noreferrer"
+            type="button"
+            onClick={sendInvoiceThroughWhatsApp}
           >
-            Request invoice help on WhatsApp
-          </a>
+            Request invoice through WhatsApp
+          </button>
           <p className="form-help">
             Invoice requests are sent to{' '}
             <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>.
