@@ -5,7 +5,6 @@ import { useState, useSyncExternalStore } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
 import { invoiceRequestSchema } from '@/lib/validations';
 import { cartSnapshot, subscribeToCart, type StoredCart } from '@/lib/cart';
-import { usStates } from '@/lib/us-states';
 import {
   WHATSAPP_PHONE_DISPLAY,
   PAYMENT_METHODS,
@@ -159,17 +158,13 @@ export default function InvoicePage() {
               />
             </label>
             <label>
-              State *
-              <select required name="state" autoComplete="address-level1" defaultValue="">
-                <option value="" disabled>
-                  Choose a state
-                </option>
-                {usStates.map((state) => (
-                  <option key={state.code} value={state.code}>
-                    {state.name}
-                  </option>
-                ))}
-              </select>
+              State or province *
+              <input
+                required
+                name="state"
+                autoComplete="address-level1"
+                placeholder="Enter your state or province"
+              />
             </label>
             <label>
               ZIP code *
