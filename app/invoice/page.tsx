@@ -232,7 +232,7 @@ export default function InvoicePage() {
             Send invoice request by email
           </button>
           <button
-            className="button secondary invoice-email-option"
+            className="button outline-button invoice-email-option"
             type="button"
             onClick={sendInvoiceThroughWhatsApp}
           >
