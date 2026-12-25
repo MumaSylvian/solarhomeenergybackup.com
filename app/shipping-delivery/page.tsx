@@ -138,7 +138,7 @@ export default function ShippingDeliveryPage() {
             ...addressLines,
             `Email: ${business.email}`,
             `Phone: ${business.phoneDisplay}`,
-            'Website: https://www.solarhomenergy.com/',
+            'Website: https://www.solarhomenergybackup.com/',
           ],
         },
       ]}

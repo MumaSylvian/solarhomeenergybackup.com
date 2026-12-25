@@ -1,4 +1,4 @@
-# SEO / AEO / GEO report: solarhomenergy.com
+# SEO / AEO / GEO report: solarhomeenergybackup.com
 
 Date: 2026-09-25 · Stack: vinext (Next.js App Router), static export, Vercel
 
@@ -38,7 +38,7 @@ Note: Google shows FAQ rich results only for government and health sites, so the
 ## 🔄 User action required
 
 1. **Deploy**: merge the branch and push so Vercel builds it.
-2. **Google Search Console and Bing Webmaster Tools**: verify the domain and submit `https://www.solarhomenergy.com/sitemap.xml`.
+2. **Google Search Console and Bing Webmaster Tools**: verify the domain and submit `https://www.solarhomeenergybackup.com/sitemap.xml`.
 3. **Cloudflare or other WAF**: if the domain is proxied, confirm AI bots are not blocked at the firewall (robots.txt cannot override a WAF block).
 4. **AI training trade-off**: robots.txt allows AI crawlers, which makes the site citable in ChatGPT, Claude, Perplexity, and Gemini and also permits training use. Remove `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, and `CCBot` if you want citations without training.
 5. **Review remaining catalog specs**: the importers dropped the thousands digit from comma numbers ("1,800W" → 800 W) and took the first figure in each description. `lib/catalog/spec-fix.ts` now uses the watts/watt-hours stated in product names (72 products corrected, e.g. BLUETTI AC180 → 1,800 W / 1,152 Wh, Anker SOLIX F3800 → 6,000 W / 3,840 Wh) and removes truncated values the name cannot confirm (about 30 products, e.g. Anker SOLIX F3800 Plus, F3000, BLUETTI Apex 300 bundles). Both import scripts are fixed for future imports. Values that were never comma-truncated but still describe the wrong figure (for example, EcoFlow DELTA 2 Max showing 6 kWh, its expandable maximum) need correcting from the supplier data or manufacturer spec sheets.

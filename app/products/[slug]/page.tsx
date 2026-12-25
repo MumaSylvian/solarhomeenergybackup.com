@@ -12,7 +12,7 @@ import { ProductCard } from '@/components/storefront';
 import type { CatalogProduct } from '@/lib/catalog/types';
 import { brandHrefFor } from '@/lib/catalog/brands';
 
-const siteUrl = 'https://www.solarhomenergy.com';
+const siteUrl = 'https://www.solarhomenergybackup.com';
 
 const seoTitle = (name: string) => (name.length <= 60 ? name : `${name.slice(0, 57).replace(/\s+\S*$/, '')}…`);
 
