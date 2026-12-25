@@ -35,8 +35,17 @@ const seoKeywordsFor = (product: CatalogProduct) => {
 
 // One imported listing used a generic phrase as its SKU. Keep the catalog data
 // intact for shoppers, but expose a stable unique identifier to product schema.
-const schemaSkuFor = (product: CatalogProduct) =>
-  product.id === 'catalog-527' ? product.id : product.sku || product.model || product.id;
+const schemaSkuFor = (product: CatalogProduct) => {
+  const raw = product.id === 'catalog-527' ? product.id : product.sku || product.model || product.id;
+  // Merchant listings reject control characters and some supplier punctuation
+  // in SKU values. Keep the visible SKU untouched, but expose a stable,
+  // schema-safe identifier to Google.
+  const normalized = String(raw)
+    .trim()
+    .replace(/[^A-Za-z0-9._-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return normalized || product.id;
+};
 
 type Params = { params: Promise<{ slug: string }> };
 
