@@ -8,6 +8,7 @@ import { cartSnapshot, subscribeToCart, type StoredCart } from '@/lib/cart';
 import { usStates } from '@/lib/us-states';
 import {
   WHATSAPP_PHONE_DISPLAY,
+  PAYMENT_METHODS,
   deliveryFeeFor,
   DELIVERY_SUMMARY,
   whatsappUrl,
@@ -42,6 +43,7 @@ export default function InvoicePage() {
       taxId: raw.taxId,
       purchaseOrder: raw.purchaseOrder,
       notes: raw.notes,
+      paymentMethod: raw.paymentMethod,
     });
     if (!request.success) {
       setMessage(
@@ -66,6 +68,7 @@ export default function InvoicePage() {
       request.data.company ? `Company: ${request.data.company}` : '',
       `Email: ${request.data.email}`,
       `Phone: ${request.data.phone}`,
+      `Preferred payment method: ${request.data.paymentMethod}`,
       `Billing address: ${request.data.address}, ${request.data.city}, ${request.data.state} ${request.data.postalCode}`,
       request.data.taxId ? `Tax/VAT number: ${request.data.taxId}` : '',
       request.data.purchaseOrder
@@ -130,6 +133,19 @@ export default function InvoicePage() {
             <label>
               Phone *
               <input required name="phone" type="tel" autoComplete="tel" />
+            </label>
+            <label>
+              Preferred payment method *
+              <select required name="paymentMethod" defaultValue="">
+                <option value="" disabled>
+                  Choose a payment method
+                </option>
+                {PAYMENT_METHODS.map((method) => (
+                  <option key={method} value={method}>
+                    {method}
+                  </option>
+                ))}
+              </select>
             </label>
             <label>
               City *<input required name="city" autoComplete="address-level2" />
