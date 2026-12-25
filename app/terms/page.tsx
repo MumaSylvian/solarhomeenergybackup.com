@@ -83,7 +83,7 @@ export default function TermsPage() {
         {
           title: '8. Payment',
           body: 'Depending on the transaction, accepted payment methods may include:',
-          items: ['Bank transfer.', 'Wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.', 'Bitcoin.'],
+          items: ['Bank transfer.', 'Wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.'],
           after: 'Payment practices are governed by our Payment & Billing Policy.',
         },
         {

@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         {
           title: '2. Payment information',
           body: 'Solar Home Energy Backup currently accepts payment methods that may include:',
-          items: ['Bank or wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.', 'Bitcoin.'],
+          items: ['Bank or wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.'],
           after: [
             "Solar Home Energy Backup does not store customers' full debit-card or credit-card information on its website.",
             'Banks, payment services, cryptocurrency networks, financial institutions, and other payment providers may separately process information according to their own privacy and security practices.',

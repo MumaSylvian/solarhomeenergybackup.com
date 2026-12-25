@@ -68,7 +68,7 @@ export default function ReturnsPage() {
           title: '8. Refund method',
           body: [
             'Approved refunds will generally be made through an appropriate payment method corresponding to the original transaction or another mutually agreed refund method.',
-            'For bank transfers, wire transfers, Zelle, Cash App, Chime, Apple Pay, or Bitcoin transactions, additional verification may be required before a refund is issued.',
+            'For bank transfers, wire transfers, Zelle, Cash App, Chime, or Apple Pay transactions, additional verification may be required before a refund is issued.',
           ],
         },
         {

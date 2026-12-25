@@ -36,7 +36,7 @@ export const deliveryFeeFor = (itemCount: number, country = 'US') =>
 export const DELIVERY_SUMMARY = `Orders are generally processed within ${PROCESSING_TIME}; typical delivery is ${DELIVERY_ESTIMATE}. ${DELIVERY_FEE_POLICY}`;
 
 /** Accepted methods from the Payment & Billing Policy (effective September 26, 2026). */
-export const PAYMENT_METHODS = ['Bank transfer', 'Wire transfer', 'Zelle', 'Cash App', 'Chime', 'Apple Pay', 'Bitcoin'] as const;
+export const PAYMENT_METHODS = ['Bank transfer', 'Wire transfer', 'Zelle', 'Cash App', 'Chime', 'Apple Pay'] as const;
 
 /**
  * Crossed-out "was" prices and "Save X%" labels. Off: the struck price is the

@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Payment & Billing Policy',
   description:
-    'Accepted payment methods (bank or wire transfer, Zelle, Cash App, Chime, Apple Pay, Bitcoin), payment verification, delivery fees, and taxes.',
+    'Accepted payment methods (bank or wire transfer, Zelle, Cash App, Chime, and Apple Pay), payment verification, delivery fees, and taxes.',
   path: '/payment-options',
 });
 
@@ -22,7 +22,7 @@ export default function PaymentOptionsPage() {
         {
           title: '2. Accepted payment methods',
           body: 'Depending on the transaction, Solar Home Energy Backup may accept:',
-          items: ['Bank transfer.', 'Wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.', 'Bitcoin.'],
+          items: ['Bank transfer.', 'Wire transfer.', 'Zelle.', 'Cash App.', 'Chime.', 'Apple Pay.'],
         },
         {
           title: '3. Order acceptance',
@@ -50,15 +50,6 @@ export default function PaymentOptionsPage() {
           after: [
             'may be difficult or impossible to reverse after completion.',
             'Only send funds using payment instructions provided through an authorized Solar Home Energy Backup communication channel.',
-          ],
-        },
-        {
-          title: '7. Bitcoin payments',
-          body: ['Bitcoin transactions are processed through the applicable cryptocurrency network.', 'Customers are responsible for verifying:'],
-          items: ['The destination wallet address.', 'The payment amount.', 'The network used.'],
-          after: [
-            'Blockchain transactions may be irreversible after confirmation.',
-            'Approved refunds involving cryptocurrency will be handled according to the applicable transaction and our Return & Refund Policy.',
           ],
         },
         {
