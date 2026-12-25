@@ -18,7 +18,7 @@ const categories = [
   ['accessories', 'Accessories'], ['refrigerators', 'Refrigerators'], ['freezers', 'Freezers'],
   ['dishwashers', 'Dishwashers'], ['washers-dryers', 'Washers & dryers'],
 ];
-const pages = ['/', '/shop', '/blog', ...categories.map(([slug]) => `/${slug}`), '/about', '/brands', '/system-finder', '/shipping-delivery', '/returns', '/warranty', '/privacy', '/terms', '/payment-options', '/cookies', '/support'];
+const pages = ['/', '/shop', '/blog', '/priority-guides', ...categories.map(([slug]) => `/${slug}`), '/about', '/brands', '/system-finder', '/shipping-delivery', '/returns', '/warranty', '/privacy', '/terms', '/payment-options', '/cookies', '/support'];
 
 const htmlFiles = (dir) => {
   const url = new URL(dir, dist);
