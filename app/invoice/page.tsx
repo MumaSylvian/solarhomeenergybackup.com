@@ -239,9 +239,6 @@ export default function InvoicePage() {
             Request invoice through WhatsApp
           </button>
           <p className="form-help">
-            Invoice requests are sent to{' '}
-            <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>.
-            Prefer a chat? Use WhatsApp above.
           </p>
           {message && (
             <p className="notice" style={{ marginTop: 18 }} key={message}>
