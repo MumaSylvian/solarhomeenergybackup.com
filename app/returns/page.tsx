@@ -121,7 +121,7 @@ export default function ReturnsPage() {
             `Trading as ${business.tradingName}`,
             ...addressLines,
             ...contactLines,
-            'Website: https://www.solarhomenergybackup.com/',
+            'Website: https://www.solarhomenergy.com/',
           ],
         },
       ]}

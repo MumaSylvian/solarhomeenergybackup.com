@@ -9,7 +9,7 @@ import fs from 'node:fs';
  * copy stays current.
  */
 // Keep sitemap URLs on the canonical host. The apex domain redirects to www.
-const siteUrl = 'https://www.solarhomenergybackup.com';
+const siteUrl = 'https://www.solarhomenergy.com';
 const dist = new URL('../dist/client/', import.meta.url);
 // Category pages (keep in step with lib/catalog/categories.ts).
 const categories = [

@@ -90,7 +90,7 @@ export default function PaymentOptionsPage() {
             ...addressLines,
             `Email: ${business.email}`,
             `Phone: ${business.phoneDisplay}`,
-            'Website: https://www.solarhomenergybackup.com/',
+            'Website: https://www.solarhomenergy.com/',
           ],
         },
       ]}
