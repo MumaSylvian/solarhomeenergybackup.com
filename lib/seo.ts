@@ -51,7 +51,10 @@ export const organizationSchema = {
   hasMerchantReturnPolicy: {
     '@type': 'MerchantReturnPolicy',
     '@id': `${siteUrl}/#return-policy`,
-    applicableCountry: 'US',
+    // The storefront publishes the same 30-day return policy for every
+    // supported market; keep structured data aligned with the customer-facing
+    // returns page and Merchant feed destinations.
+    applicableCountry: ['US', 'GB', 'CA', 'AU', 'FR'],
     returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
     merchantReturnDays: 30,
     returnMethod: 'https://schema.org/ReturnByMail',
