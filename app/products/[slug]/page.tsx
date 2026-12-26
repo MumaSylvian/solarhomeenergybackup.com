@@ -18,13 +18,16 @@ const seoTitle = (name: string) => (name.length <= 60 ? name : `${name.slice(0, 
 
 const seoKeywordsFor = (product: CatalogProduct) => {
   const categoryKeywords: Record<CatalogProduct['category'], string[]> = {
-    'Portable power': ['portable power station', 'backup power'],
-    Batteries: ['home battery backup', 'battery storage'],
-    'Whole-home backup': ['whole-home backup', 'home backup power'],
-    'Solar panels': ['solar panels', 'solar power system'],
-    'Home integration': ['backup power integration', 'transfer switch'],
+    // Search Console and Semrush demand clusters, kept as natural category
+    // variants rather than keyword stuffing. These terms are applied to every
+    // product in the category through the shared product metadata template.
+    'Portable power': ['portable power station', 'backup power', 'portable power station for home backup', 'portable power station for camping'],
+    Batteries: ['home battery backup', 'battery storage', 'solar battery storage'],
+    'Whole-home backup': ['whole-home backup', 'home backup power', 'whole-home backup system'],
+    'Solar panels': ['solar panels', 'solar power system', 'solar kits'],
+    'Home integration': ['backup power integration', 'smart home panel', 'transfer switch'],
     'EV chargers': ['EV charger', 'home EV charging'],
-    Accessories: ['backup power accessories'],
+    Accessories: ['backup power accessories', 'generator input adapter'],
     Dishwashers: ['dishwasher'],
     Freezers: ['freezer'],
     Refrigerators: ['refrigerator'],
