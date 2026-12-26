@@ -1,4 +1,4 @@
-# Google Merchant Center readiness: solarhomeenergybackup.com
+# Google Merchant Center readiness: solarhomenergybackup.com
 
 ## Live check, 2026-09-28 (after site structure, brand, and category work)
 
@@ -9,7 +9,7 @@ Site: feed 1,970 items, all new, all US:::45.00 USD, no missing required
 attributes, no duplicate ids, no promotional titles; 22/22 sampled items
 match feed = page = schema (price, stock, condition, brand); one address,
 phone, and email sitewide; every feed image_link served from this domain.
-Blocker: solarhomeenergybackup.com (no www) resolves to Hostinger parking
+Blocker: solarhomenergybackup.com (no www) resolves to Hostinger parking
 (2.57.91.91) and shows a parked page.
 ```
 
@@ -64,7 +64,7 @@ the required return elements. Sampled images: 25/25 return 200 to Googlebot-Imag
 |---|---|---|
 | 0-A | Home and shop pages still said "Mon–Sat, 9 AM–5 PM PT" while the business is in Baton Rouge (Central) | **Fixed**: now "CT" |
 | 0-A | Below-supplier pricing with only irreversible payment rails | Outstanding: keep sourcing evidence (liquidation invoices, manifests) |
-| 0-B | `solarhomeenergybackup.com` (no www) serves a Hostinger "Parked Domain" page over HTTP and has no HTTPS; only `www.` reaches the store | Outstanding: owner DNS change (see below) |
+| 0-B | `solarhomenergybackup.com` (no www) serves a Hostinger "Parked Domain" page over HTTP and has no HTTPS; only `www.` reaches the store | Outstanding: owner DNS change (see below) |
 | 0-B | 38 items are listed as refurbished, while the owner stated all units are new and sealed | Outstanding: owner must say which is true; site and feed must match the stock |
 | 1 | Three titles carried a retailer promotion tag, "(Costco Sale)", also in their URLs | **Fixed**: removed from names and slugs; old URLs 301 to the new ones (`vercel.json`) |
 | 1 | Shipping and return policy not yet configured in Merchant Center | Outstanding: account settings |
@@ -76,7 +76,7 @@ the required return elements. Sampled images: 25/25 return 200 to Googlebot-Imag
 | 3 | No dimensions or weight in feed | Optimisation |
 
 **Domain fix (owner, in Hostinger DNS):** change the `@` A record from `2.57.91.91` (parking) to Vercel
-(`216.198.79.1`, or the value Vercel shows), then add `solarhomeenergybackup.com` to the Vercel project with a
+(`216.198.79.1`, or the value Vercel shows), then add `solarhomenergybackup.com` to the Vercel project with a
 redirect to `www.solarhomenergybackup.com`. Claim the `www` domain in Merchant Center.
 
 ---

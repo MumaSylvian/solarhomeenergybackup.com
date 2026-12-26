@@ -1,4 +1,4 @@
-# SEO / AEO / GEO report: solarhomeenergybackup.com
+# SEO / AEO / GEO report: solarhomenergybackup.com
 
 Date: 2026-09-25 · Stack: vinext (Next.js App Router), static export, Vercel
 
