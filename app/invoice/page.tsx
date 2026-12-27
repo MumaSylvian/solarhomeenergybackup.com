@@ -76,52 +76,6 @@ export default function InvoicePage() {
     return { request, details };
   }
 
-  async function submit(event: {
-    preventDefault: () => void;
-    currentTarget: HTMLFormElement;
-  }) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const invoice = invoiceDetailsFor(form);
-    if (!invoice) {
-      setMessage(
-        'Please complete the required fields, including your state, with a valid email and phone number.',
-      );
-      return;
-    }
-    const { request, details } = invoice;
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      setMessage('Email checkout is temporarily unavailable. Please use WhatsApp or email support below.');
-      return;
-    }
-    setMessage('Sending your invoice request…');
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `Invoice request from ${request.data.firstName} ${request.data.lastName}`,
-          from_name: 'SolarHome Energy Backup invoice checkout',
-          email: request.data.email,
-          replyto: request.data.email,
-          message: details,
-        }),
-      });
-      const result = (await response.json()) as { success?: boolean; message?: string };
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'The invoice request could not be sent.');
-      }
-      setMessage('Your invoice request was sent. Our team will reply with availability, delivery, and payment instructions.');
-    } catch {
-      setMessage('We could not send the email request right now. Please use WhatsApp or email support below.');
-    }
-  }
-
   function sendInvoiceThroughWhatsApp(event: MouseEvent<HTMLButtonElement>) {
     event.preventDefault();
     const form = event.currentTarget.form;
@@ -153,7 +107,7 @@ export default function InvoicePage() {
         </p>
       </header>
       <div className="invoice-grid">
-        <form className="form-card" onSubmit={submit}>
+        <form className="form-card" onSubmit={(event) => event.preventDefault()}>
           <h2>Request an invoice</h2>
           <div className="form-grid">
             <label>
@@ -228,18 +182,14 @@ export default function InvoicePage() {
               />
             </label>
           </div>
-          <button className="button dark" type="submit">
-            Send invoice request by email
-          </button>
           <button
-            className="button outline-button invoice-email-option"
+            className="button dark"
             type="button"
             onClick={sendInvoiceThroughWhatsApp}
           >
             Request invoice through WhatsApp
           </button>
-          <p className="form-help">
-          </p>
+          <p className="form-help">Your completed request opens WhatsApp with the selected products and delivery details.</p>
           {message && (
             <p className="notice" style={{ marginTop: 18 }} key={message}>
               {message}
@@ -305,9 +255,6 @@ export default function InvoicePage() {
               {WHATSAPP_PHONE_DISPLAY}
             </a>
           </div>
-          <p className="invoice-email-note">
-            Email invoice support: <a href="mailto:info@solarhomenergybackup.com">info@solarhomenergybackup.com</a>
-          </p>
         </aside>
       </div>
     </main>
