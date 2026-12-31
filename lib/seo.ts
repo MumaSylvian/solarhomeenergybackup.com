@@ -3,11 +3,13 @@ import { business } from './business';
 
 export const siteUrl = 'https://www.solarhomenergybackup.com';
 export const siteName = 'SolarHome Energy Backup';
+export const siteDescription =
+  'Shop solar panels, batteries, portable power stations, and whole-home backup equipment with clear specifications and practical planning support.';
 export const defaultOgImage = {
-  url: '/og-default.jpg',
+  url: '/business-location-social.png',
   width: 1200,
   height: 630,
-  alt: 'Portable power station, home battery, and folding solar panel outside a home at sunset',
+  alt: 'SolarHome Energy Backup business location in Baton Rouge, Louisiana',
 };
 
 /** WhatsApp is the published support channel (see lib/commerce.ts). */
@@ -30,9 +32,8 @@ export const organizationSchema = {
     addressCountry: business.country,
   },
   logo: `${siteUrl}/solarhome-energy-backup-logo.png`,
-  image: `${siteUrl}/og-default.jpg`,
-  description:
-    'Online store for solar panels, home batteries, portable power stations, and whole-home backup power equipment.',
+  image: `${siteUrl}${defaultOgImage.url}`,
+  description: siteDescription,
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
@@ -88,6 +89,8 @@ type PageSeo = {
   description: string;
   /** Path beginning with "/", used for the self-referencing canonical. */
   path: string;
+  /** Optional page-specific image for social previews. */
+  image?: { url: string; alt: string; width?: number; height?: number };
   /** Keep utility pages (cart, invoice, admin) out of search results. */
   noindex?: boolean;
 };
@@ -102,8 +105,10 @@ export function pageMetadata({
   description,
   path,
   noindex,
+  image,
 }: PageSeo): Metadata {
   const url = `${siteUrl}${path === '/' ? '' : path}`;
+  const socialImage = image ?? defaultOgImage;
   return {
     title,
     description,
@@ -114,13 +119,13 @@ export function pageMetadata({
       siteName,
       title,
       description,
-      images: [defaultOgImage],
+      images: [socialImage],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [defaultOgImage.url],
+      images: [socialImage.url],
     },
     robots: noindex ? { index: false, follow: true } : undefined,
   };

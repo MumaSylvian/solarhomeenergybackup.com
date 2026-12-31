@@ -124,7 +124,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   // storefront has a self-hosted gallery; structured data below still lists
   // every resolved gallery image.
   const image = product.galleryImageUrls?.[0];
-  const metadataImage = image?.startsWith('/') ? image : undefined;
+  const metadataImage = image ? new URL(image, siteUrl).href : `${siteUrl}/business-location-social.png`;
   return {
     title: seoTitle(product.name),
     description,
@@ -135,9 +135,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       url: `${siteUrl}/products/${product.slug}`,
       title: seoTitle(product.name),
       description,
-      images: metadataImage ? [{ url: metadataImage, alt: product.name }] : undefined,
+      images: [{ url: metadataImage, alt: `${product.name} product photo` }],
     },
-    twitter: { card: 'summary_large_image', title: seoTitle(product.name), description },
+    twitter: { card: 'summary_large_image', title: seoTitle(product.name), description, images: [metadataImage] },
   };
 }
 

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CategoryPage } from '@/components/category-page';
 import { categoryBySlug, storefrontCategories } from '@/lib/catalog/categories';
-import { pageMetadata } from '@/lib/seo';
+import { approvedCatalog } from '@/lib/catalog/products';
+import { pageMetadata, siteUrl } from '@/lib/seo';
 
 type Params = { params: Promise<{ category: string }> };
 
@@ -16,7 +17,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const category = categoryBySlug((await params).category);
   if (!category) return {};
-  return pageMetadata({ title: category.metaTitle, description: category.metaDescription, path: category.href });
+  const image = approvedCatalog.find((product) => product.category === category.label)?.galleryImageUrls?.[0];
+  return pageMetadata({
+    title: category.metaTitle,
+    description: category.metaDescription,
+    path: category.href,
+    image: image ? { url: new URL(image, siteUrl).href, alt: `${category.label} products at SolarHome Energy Backup` } : undefined,
+  });
 }
 
 export default async function CategoryRoute({ params }: Params) {

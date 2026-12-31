@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CategoryPage, categoryPageHref, pageCountFor } from '@/components/category-page';
 import { categoryBySlug, storefrontCategories } from '@/lib/catalog/categories';
+import { approvedCatalog } from '@/lib/catalog/products';
+import { siteUrl } from '@/lib/seo';
 import { pageMetadata } from '@/lib/seo';
 
 type Params = { params: Promise<{ category: string; page: string }> };
@@ -30,10 +32,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const resolved = await resolve(params);
   if (!resolved) return {};
   const { category, number } = resolved;
+  const image = approvedCatalog.find((product) => product.category === category.label)?.galleryImageUrls?.[0];
   return pageMetadata({
     title: `${category.metaTitle} – Page ${number}`,
     description: `${category.metaDescription} Page ${number} of ${pageCountFor(category.label)}.`,
     path: categoryPageHref(category, number),
+    image: image ? { url: new URL(image, siteUrl).href, alt: `${category.label} products at SolarHome Energy Backup` } : undefined,
   });
 }
 
